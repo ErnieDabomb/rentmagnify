@@ -189,21 +189,19 @@ const TRANSIT_TILE_TOKEN = import.meta.env.VITE_TRANSIT_TILE_TOKEN
             errorTileUrl={ERROR_TILE}
           />
         ) : (
+          // Default: Esri Light Gray Canvas (no API key) — muted, low-clutter
+          // basemap so listing markers stand out. Labels are a separate layer.
           <>
             <TileLayer
-              attribution="&copy; OpenStreetMap contributors"
-              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+              attribution="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+              maxNativeZoom={16}
               errorTileUrl={ERROR_TILE}
             />
             <TileLayer
-              attribution="Transit &copy; openstreetmap.fr contributors"
-              url={
-                TRANSIT_TILE_URL
-                  ? `${TRANSIT_TILE_URL}${TRANSIT_TILE_TOKEN ? `?access_token=${TRANSIT_TILE_TOKEN}` : ''}`
-                  : "https://{s}.tile.openstreetmap.fr/transport/{z}/{x}/{y}.png"
-              }
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+              maxNativeZoom={16}
               errorTileUrl={ERROR_TILE}
-              opacity={0.85}
             />
           </>
         )}

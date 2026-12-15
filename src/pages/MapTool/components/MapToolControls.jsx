@@ -32,9 +32,10 @@ export default function MapToolControls({
             onChange={(e) => onBasemapChange(e.target.value)}
             className="rounded-full border-none bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400"
           >
-            <option value="standard">Standard + Transit</option>
+            <option value="standard">Clean</option>
+            <option value="transit">Transit</option>
             <option value="satellite">Satellite</option>
-            <option value="buildings">Streets only</option>
+            <option value="buildings">Detailed streets</option>
           </select>
         </div>
         <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2">

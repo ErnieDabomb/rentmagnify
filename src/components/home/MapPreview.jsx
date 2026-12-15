@@ -44,7 +44,7 @@ export default function MapPreview() {
       <div className="flex items-center justify-between">
         <div>
           <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700">Live Map Peek</div>
-          <div className="text-sm text-slate-600">Transit-aware basemap</div>
+          <div className="text-sm text-slate-600">Rent across the city</div>
         </div>
         <div className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-blue-700 shadow-sm">
           {loading ? 'Loading...' : `${sample.length} points`}
@@ -60,17 +60,11 @@ export default function MapPreview() {
           doubleClickZoom={false}
           dragging={false}
         >
-          {/* Clean base similar to a schematic background */}
           <TileLayer
-            attribution="&copy; OpenStreetMap contributors"
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
           />
-          {/* Transit overlay to pull subway/rail lines & stations */}
-          <TileLayer
-            attribution="Transit © openstreetmap.fr contributors"
-            url="https://{s}.tile.openstreetmap.fr/transport/{z}/{x}/{y}.png"
-            opacity={0.85}
-          />
+          <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}" />
           {sample.map((l) => (
             <CircleMarker
               key={l.id}
