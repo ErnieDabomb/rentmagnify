@@ -10,9 +10,16 @@ let appLoadPromise = null
 let dbInstance = null
 let dbLoadPromise = null
 let firestoreModule = null
+let authInstance = null
+let authLoadPromise = null
+let authModule = null
 
 export function getFirestoreHelpers() {
   return firestoreModule
+}
+
+export function getAuthHelpers() {
+  return authModule
 }
 
 // Lazily creates the shared Firebase App instance (once). Both Firestore and
@@ -63,4 +70,32 @@ export async function getDb() {
   })()
 
   return dbLoadPromise
+}
+
+// Lazily creates the shared Firebase Auth instance. Only meaningful while
+// Firestore is enabled, since Auth exists here purely so the real Firestore
+// security rules (which require request.auth != null for admin writes) have
+// someone to check — the /admin passcode is a UI convenience only and is
+// never sufficient on its own against the deployed rules.
+export async function getFirebaseAuth() {
+  if (!FIRESTORE_ENABLED) return null
+  if (authInstance) return authInstance
+  if (authLoadPromise) return authLoadPromise
+
+  authLoadPromise = (async () => {
+    const [app, auth] = await Promise.all([getFirebaseApp(), import('firebase/auth')])
+    authModule = auth
+    authInstance = authModule.getAuth(app)
+
+    if (EMULATOR_HOST) {
+      const [host, port] = EMULATOR_HOST.split(':')
+      if (host && port) {
+        authModule.connectAuthEmulator(authInstance, `http://${host}:${port}`, { disableWarnings: true })
+      }
+    }
+
+    return authInstance
+  })()
+
+  return authLoadPromise
 }
