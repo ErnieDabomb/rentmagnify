@@ -2,6 +2,7 @@
 import 'leaflet/dist/leaflet.css'
 import { useCallback, useEffect, useMemo } from 'react'
 import { useListings } from '../hooks/useListings'
+import { useIsDark } from '../hooks/useTheme'
 import { applyFilters } from '../utils/filters'
 import { createClusterer } from '../utils/clustering'
 import L from 'leaflet'
@@ -72,6 +73,7 @@ export default function MapView({
   isSaved,
   onToggleSaved,
 }) {
+  const grayCanvas = useIsDark() ? 'Dark_Gray' : 'Light_Gray'
   const { listings, loading: internalLoading, error } = useListings()
   const hasValidCoords = (point) => Number.isFinite(Number(point?.lat)) && Number.isFinite(Number(point?.lng))
 
@@ -189,17 +191,20 @@ const TRANSIT_TILE_TOKEN = import.meta.env.VITE_TRANSIT_TILE_TOKEN
             errorTileUrl={ERROR_TILE}
           />
         ) : (
-          // Default: Esri Light Gray Canvas (no API key) — muted, low-clutter
-          // basemap so listing markers stand out. Labels are a separate layer.
+          // Default: Esri Light/Dark Gray Canvas (no API key), following the
+          // site theme. Muted, low-clutter basemap so listing markers stand
+          // out. Labels are a separate layer. `key` remounts on theme change.
           <>
             <TileLayer
+              key={`base-${grayCanvas}`}
               attribution="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
-              url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+              url={`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${grayCanvas}_Base/MapServer/tile/{z}/{y}/{x}`}
               maxNativeZoom={16}
               errorTileUrl={ERROR_TILE}
             />
             <TileLayer
-              url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+              key={`ref-${grayCanvas}`}
+              url={`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${grayCanvas}_Reference/MapServer/tile/{z}/{y}/{x}`}
               maxNativeZoom={16}
               errorTileUrl={ERROR_TILE}
             />

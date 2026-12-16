@@ -4,17 +4,19 @@ import Button from "./ui/Button";
 import { Link } from "react-router-dom";
 
 export default function Header() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('rm_theme') || 'light')
+  // index.html already applied the saved theme (or the device preference)
+  // before first paint, so start from whatever <html> has.
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  )
+  const [chosen, setChosen] = useState(false)
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') {
-      root.classList.add('dark')
-    } else {
-      root.classList.remove('dark')
-    }
-    localStorage.setItem('rm_theme', theme)
-  }, [theme])
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    // Only remember an explicit choice, so visitors who never click keep
+    // following their device setting.
+    if (chosen) localStorage.setItem('rm_theme', theme)
+  }, [theme, chosen])
 
   return (
     <header className="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-200 shadow-sm">
@@ -39,7 +41,10 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <button
             className="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            onClick={() => {
+              setChosen(true)
+              setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+            }}
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? 'Light' : 'Dark'}

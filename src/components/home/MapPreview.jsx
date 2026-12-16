@@ -18,8 +18,10 @@ function FitToPoints({ points }) {
 import 'leaflet/dist/leaflet.css'
 import { useListings } from '../../hooks/useListings'
 import { applyFilters } from '../../utils/filters'
+import { useIsDark } from '../../hooks/useTheme'
 
 export default function MapPreview() {
+  const grayCanvas = useIsDark() ? 'Dark_Gray' : 'Light_Gray'
   const { listings, loading } = useListings()
   const filtered = useMemo(() => applyFilters(listings, {}), [listings])
   const hasValidCoords = (point) => Number.isFinite(Number(point?.lat)) && Number.isFinite(Number(point?.lng))
@@ -76,10 +78,14 @@ export default function MapPreview() {
           dragging={false}
         >
           <TileLayer
+            key={`base-${grayCanvas}`}
             attribution="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
-            url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+            url={`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${grayCanvas}_Base/MapServer/tile/{z}/{y}/{x}`}
           />
-          <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}" />
+          <TileLayer
+            key={`ref-${grayCanvas}`}
+            url={`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${grayCanvas}_Reference/MapServer/tile/{z}/{y}/{x}`}
+          />
           {sample.map((l) => (
             <CircleMarker
               key={l.id}
