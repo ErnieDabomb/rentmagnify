@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import { ToastProvider } from './components/ToastProvider.jsx'
+import { RouteSeo } from './components/Seo.jsx'
 
 const HomePage = lazy(() => import('./pages/Home/HomePage.jsx'))
 const AboutPage = lazy(() => import('./pages/About/AboutPage.jsx'))
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
+        <RouteSeo />
         <Header />
         <main className="px-4 py-8">
           <Suspense fallback={<div className="py-10 text-center text-slate-600">Loading...</div>}>

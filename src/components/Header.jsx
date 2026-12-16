@@ -20,7 +20,7 @@ export default function Header() {
     <header className="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-200 shadow-sm">
       <Container className="flex h-16 items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-xl bg-indigo-600" />
+          <img src="/favicon.svg" alt="" className="h-8 w-8" />
           <span className="text-xl font-bold tracking-tight text-slate-900">RentMagnify</span>
         </div>
 
