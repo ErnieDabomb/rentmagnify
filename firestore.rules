@@ -2,12 +2,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // A signed-in admin (Firebase Auth email/password, via the admin page's
-    // "Sign in with Firebase" option) — the /admin passcode alone is a UI
-    // convenience only, it ships in the public JS bundle and is not a
+    // The one admin account (Firebase Auth email/password, via the admin
+    // page's "Sign in with Firebase" option), identified by UID. Any other
+    // signed-in account is NOT an admin. The /admin passcode is a UI
+    // convenience only: it ships in the public JS bundle and is not a
     // security boundary. Real protection lives here.
     function isAdmin() {
-      return request.auth != null;
+      return request.auth != null
+        && request.auth.uid == 'wvBMhasx89ULZNKNIfaYvL91sMy1';
     }
 
     function isValidNewReport(data) {
