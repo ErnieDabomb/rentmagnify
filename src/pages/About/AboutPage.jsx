@@ -1,7 +1,7 @@
 export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto grid gap-4">
-      <div className="mb-1 inline-block rounded-full border border-blue-600/20 bg-gradient-to-r from-indigo-600/10 to-blue-600/10 px-2 py-0.5 text-xs font-medium text-blue-900">About</div>
+      <div className="mb-1 inline-block w-max rounded-full border border-blue-600/20 bg-gradient-to-r from-indigo-600/10 to-blue-600/10 px-2 py-0.5 text-xs font-medium text-blue-900">About</div>
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">About RentMagnify</h1>
       <div className="mt-1 mb-2 text-sm text-slate-500">Our mission: fair, transparent rentals</div>
       <p className="text-slate-700">

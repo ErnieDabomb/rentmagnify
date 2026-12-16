@@ -32,7 +32,7 @@ export default function AffordabilityPage() {
 
   return (
     <div className="max-w-2xl mx-auto grid gap-4">
-      <div className="mb-1 inline-block rounded-full border border-indigo-600/25 bg-gradient-to-r from-indigo-600/10 to-blue-600/10 px-2 py-0.5 text-xs font-medium text-indigo-900">
+      <div className="mb-1 inline-block w-max rounded-full border border-indigo-600/25 bg-gradient-to-r from-indigo-600/10 to-blue-600/10 px-2 py-0.5 text-xs font-medium text-indigo-900">
         Tool
       </div>
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Affordability Checker</h1>

@@ -40,7 +40,7 @@ export default function SubmitPage() {
   const deviceId = useMemo(() => getDeviceId(), [])
   const nextAllowedAt = useMemo(() => (lastTime ? lastTime + HOURS_72 : 0), [lastTime])
   const now = Date.now()
-  const rateLimited = nextAllowedAt && now < nextAllowedAt
+  const rateLimited = Boolean(nextAllowedAt && now < nextAllowedAt)
   const waitHrs = Math.ceil((nextAllowedAt - now) / (60 * 60 * 1000))
 
   useEffect(() => {
@@ -178,7 +178,7 @@ export default function SubmitPage() {
 
   return (
     <div className="max-w-2xl mx-auto grid gap-4">
-      <div className="mb-1 inline-block rounded-full border border-indigo-600/25 bg-gradient-to-r from-indigo-600/10 to-blue-600/10 px-2 py-0.5 text-xs font-medium text-indigo-900">Contribute</div>
+      <div className="mb-1 inline-block w-max rounded-full border border-indigo-600/25 bg-gradient-to-r from-indigo-600/10 to-blue-600/10 px-2 py-0.5 text-xs font-medium text-indigo-900">Contribute</div>
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
         <span className="bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">Share</span> Your Rent
       </h1>

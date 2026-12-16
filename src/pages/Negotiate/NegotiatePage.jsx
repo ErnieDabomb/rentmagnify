@@ -242,7 +242,7 @@ export default function NegotiatePage() {
               disabled={!FIRESTORE_ENABLED}
             />
             <label htmlFor="toggleLogging" className="text-xs font-medium text-slate-700">
-              Log submissions (Firestore) for analysis
+              Anonymously share these details to help improve RentMagnify
             </label>
             {!FIRESTORE_ENABLED && <span className="text-xs text-slate-500">(disabled in this environment)</span>}
           </div>
@@ -269,7 +269,7 @@ export default function NegotiatePage() {
                   onChange={updateField('city')}
                   required
                   className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
-                  placeholder="e.g. San Francisco"
+                  placeholder="e.g. New York"
                 />
                 {errors.city && <p className="mt-1 text-xs text-red-600">{errors.city}</p>}
               </div>
@@ -282,7 +282,7 @@ export default function NegotiatePage() {
                     value={form.neighborhood}
                     onChange={updateField('neighborhood')}
                     className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
-                    placeholder="e.g. Mission District"
+                    placeholder="e.g. Astoria"
                   />
                 </div>
                 <div>

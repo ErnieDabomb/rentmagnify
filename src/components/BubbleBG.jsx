@@ -2,7 +2,7 @@
 export default function BubbleBG() {
   return (
     <div
-      className="pointer-events-none absolute -inset-[20vmax] bottom-0 z-0 blur-3xl saturate-125"
+      className="pointer-events-none absolute -inset-[20vmax] bottom-0 -z-10 blur-3xl saturate-125"
       aria-hidden="true"
     >
       {/* Blue/Purple */}

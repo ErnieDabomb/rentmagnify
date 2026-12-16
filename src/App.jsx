@@ -22,7 +22,7 @@ export default function App() {
       <ToastProvider>
         <RouteSeo />
         <Header />
-        <main className="px-4 py-8">
+        <main className="min-h-[calc(100vh-4rem)] px-4 py-8">
           <Suspense fallback={<div className="py-10 text-center text-slate-600">Loading...</div>}>
             <Routes>
               <Route path="/" element={<HomePage />} />

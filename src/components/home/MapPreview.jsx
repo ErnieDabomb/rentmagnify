@@ -1,5 +1,20 @@
-import { useMemo } from 'react'
-import { MapContainer, TileLayer, CircleMarker } from 'react-leaflet'
+import { useEffect, useMemo } from 'react'
+import { MapContainer, TileLayer, CircleMarker, useMap } from 'react-leaflet'
+
+// MapContainer only reads `center` on first render, before listings load, so
+// re-frame the view once the points arrive.
+function FitToPoints({ points }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!points.length) return
+    if (points.length === 1) {
+      map.setView([points[0].lat, points[0].lng], 13)
+      return
+    }
+    map.fitBounds(points.map((p) => [p.lat, p.lng]), { paddingTopLeft: [24, 24], paddingBottomRight: [24, 44], maxZoom: 13 })
+  }, [map, points])
+  return null
+}
 import 'leaflet/dist/leaflet.css'
 import { useListings } from '../../hooks/useListings'
 import { applyFilters } from '../../utils/filters'
@@ -73,6 +88,7 @@ export default function MapPreview() {
               pathOptions={{ color: '#ffffff', weight: 1, fillColor: colorFor(l.rent), fillOpacity: 0.9 }}
             />
           ))}
+          <FitToPoints points={sample} />
         </MapContainer>
       </div>
       <div className="grid gap-2 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700 shadow-inner">
