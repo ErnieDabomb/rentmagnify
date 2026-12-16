@@ -2,6 +2,10 @@
 import { addRentReport, getDeviceId, lastRentReportAtForDevice, listRentReports } from "../../services/dataStore"
 import { readCache, writeCache } from "../../utils/localCache"
 import { geocodeAddress } from "../../utils/geocode"
+import { stripUnit } from "../../utils/address"
+
+// Addresses are compared and saved without apartment/unit numbers.
+const normalizeAddress = (a) => stripUnit(a).toLowerCase()
 import { useToast } from "../../components/ToastProvider"
 
 const GEOCODE_TIMEOUT_MS = 8000
@@ -23,6 +27,7 @@ export default function SubmitPage() {
     hvac: false,
     pets: false,
     address: "",
+    floor: "",
     available: "",
     notes: "",
   })
@@ -68,12 +73,12 @@ export default function SubmitPage() {
   }, [deviceId])
 
   const duplicateWarning = useMemo(() => {
-    const addr = (form.address || "").trim().toLowerCase()
+    const addr = normalizeAddress(form.address)
     if (!addr || !submissions.length) return ""
     const THIRTY_D = 30 * 24 * 60 * 60 * 1000
     const since = Date.now() - THIRTY_D
     const dupe = submissions.some((s) => {
-      const a = (s.data.address || "").trim().toLowerCase()
+      const a = normalizeAddress(s.data.address)
       return s.createdAt >= since && a === addr
     })
     return dupe ? "Similar address was submitted recently. Please ensure your info is up to date." : ""
@@ -82,7 +87,7 @@ export default function SubmitPage() {
   const set = (patch) => setForm((f) => ({ ...f, ...patch }))
 
   async function runGeocode(addressValue) {
-    const trimmed = (addressValue || "").trim()
+    const trimmed = stripUnit(addressValue)
     if (!trimmed) {
       setGeocodeStatus("idle")
       setGeocodeResult(null)
@@ -125,11 +130,15 @@ export default function SubmitPage() {
     if (!Number.isFinite(r) || r <= 0) errors.push("Rent must be a positive number")
     if (!Number.isFinite(Number(form.beds)) || Number(form.beds) < 0) errors.push("Beds must be 0 or greater")
     if (!Number.isFinite(Number(form.baths)) || Number(form.baths) <= 0) errors.push("Baths must be at least 1")
-    const normAddr = (form.address || "").trim().toLowerCase()
+    if (form.floor !== "") {
+      const f = Number(form.floor)
+      if (!Number.isInteger(f) || f < 0 || f > 150) errors.push("Floor must be a whole number from 0 to 150")
+    }
+    const normAddr = normalizeAddress(form.address)
     const THIRTY_D = 30 * 24 * 60 * 60 * 1000
     const since = Date.now() - THIRTY_D
     const existing = submissions.some((s) => {
-      const a = (s.data.address || "").trim().toLowerCase()
+      const a = normalizeAddress(s.data.address)
       return s.createdAt >= since && a === normAddr && Number(s.data.rent) === r
     })
     if (existing) errors.push("A similar submission was recently received for this address and rent")
@@ -147,13 +156,16 @@ export default function SubmitPage() {
     }
     setStatus("saving")
     try {
-      const trimmedAddress = form.address.trim()
+      const trimmedAddress = stripUnit(form.address)
       let geo = { status: geocodeStatus, result: geocodeResult }
       if (trimmedAddress !== geocodedAddress || geocodeStatus === "idle" || geocodeStatus === "loading") {
         geo = await runGeocode(trimmedAddress)
       }
       const created = await addRentReport({
         ...form,
+        title: stripUnit(form.title),
+        address: trimmedAddress,
+        floor: form.floor === "" ? null : Number(form.floor),
         rent: Number(form.rent),
         beds: Number(form.beds),
         baths: Number(form.baths),
@@ -166,7 +178,7 @@ export default function SubmitPage() {
         return next
       })
       setLastTime(Date.now())
-      setSuccessListing({ ...form })
+      setSuccessListing({ ...form, address: trimmedAddress })
       setStatus("success")
       show("Submitted for review", "success")
     } catch (e) {
@@ -199,6 +211,7 @@ export default function SubmitPage() {
             <div className="flex flex-wrap gap-2 text-sm text-emerald-900">
               <span className="rounded-full bg-white/70 px-2 py-1 font-semibold">${Number(successListing.rent).toLocaleString()}</span>
               <span className="rounded-full bg-white/70 px-2 py-1 font-semibold">{successListing.beds} bd / {successListing.baths} ba</span>
+              {successListing.floor !== "" && <span className="rounded-full bg-white/70 px-2 py-1 font-semibold">Floor {successListing.floor}</span>}
               {successListing.address && <span className="rounded-full bg-white/70 px-2 py-1">{successListing.address}</span>}
             </div>
           )}
@@ -227,11 +240,14 @@ export default function SubmitPage() {
               onChange={(e) => {
                 const value = e.target.value
                 set({ address: value })
-                if (value.trim() !== geocodedAddress) setGeocodeStatus("idle")
+                if (stripUnit(value) !== geocodedAddress) setGeocodeStatus("idle")
               }}
               onBlur={(e) => runGeocode(e.target.value)}
               placeholder="123 Main St, City"
             />
+            <div className="text-xs text-slate-500">
+              For your privacy, apartment numbers are removed automatically. Use the Floor field instead.
+            </div>
             {geocodeStatus === "loading" && (
               <div className="text-xs text-slate-500">Looking up address...</div>
             )}
@@ -290,6 +306,22 @@ export default function SubmitPage() {
                 onChange={(e) => set({ baths: e.target.value })}
               />
             </div>
+            <div>
+              <label className="text-sm text-slate-700">Floor (optional)</label>
+              <input
+                className={`border rounded-lg px-3 py-2 w-full ${error.startsWith("Floor") ? "border-red-400" : ""}`}
+                type="number"
+                inputMode="numeric"
+                value={form.floor}
+                min={0}
+                max={150}
+                placeholder="e.g. 3"
+                onChange={(e) => set({ floor: e.target.value })}
+              />
+              <div className="text-xs text-slate-500">1 = ground floor, 0 = basement or garden. Helps show how rent changes by floor.</div>
+            </div>
+          </div>
+          <div className="grid gap-1">
             <div className="grid grid-cols-3 items-end gap-2">
               <label className="text-sm text-slate-700 col-span-3">Amenities</label>
               <label className="flex items-center gap-2 text-sm">

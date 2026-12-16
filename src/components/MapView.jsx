@@ -246,7 +246,7 @@ const TRANSIT_TILE_TOKEN = import.meta.env.VITE_TRANSIT_TILE_TOKEN
                         </button>
                       )}
                     </div>
-                    <div className="text-slate-800">${l.rent.toLocaleString()} &middot; {l.beds}bd/{l.baths}ba</div>
+                    <div className="text-slate-800">${l.rent.toLocaleString()} &middot; {l.beds}bd/{l.baths}ba{l.floor != null && ` · Floor ${l.floor}`}</div>
                     <div className="text-slate-600">{l.address}</div>
                     <div className="text-[11px] font-semibold">
                       {l.source === 'verified' ? (

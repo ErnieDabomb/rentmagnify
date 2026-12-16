@@ -178,7 +178,7 @@ export default function AdminReviewPage() {
           <div key={s.id} className="rounded-lg border p-3 bg-white">
             <div className="flex items-center justify-between">
               <div className="font-semibold">{s.data.title || s.data.address || 'Listing'}</div>
-              <div className="text-sm text-slate-500">${s.data.rent?.toLocaleString?.() || s.data.rent} · {s.data.beds}bd/{s.data.baths}ba</div>
+              <div className="text-sm text-slate-500">${s.data.rent?.toLocaleString?.() || s.data.rent} · {s.data.beds}bd/{s.data.baths}ba{s.data.floor != null && ` · Floor ${s.data.floor}`}</div>
             </div>
             <div className="text-sm text-slate-600">{s.data.address}</div>
             {iqr.low !== null && iqr.high !== null && (s.data.rent < iqr.low || s.data.rent > iqr.high) && (

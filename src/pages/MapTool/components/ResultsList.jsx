@@ -55,7 +55,7 @@ export default function ResultsList({ listings, onSelect, loading, hoveredId, on
               )}
               <div className="truncate pr-5 text-sm font-medium text-slate-900">{l.title}</div>
               <div className="flex items-center gap-2 text-xs text-slate-600">
-                <span>${l.rent.toLocaleString()} · {l.beds}bd/{l.baths}ba</span>
+                <span>${l.rent.toLocaleString()} · {l.beds}bd/{l.baths}ba{l.floor != null && ` · Floor ${l.floor}`}</span>
                 {l.source === 'verified' ? (
                   <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700" title="Verified source">Verified</span>
                 ) : (

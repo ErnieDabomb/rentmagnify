@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { listApproved } from "../services/dataStore";
 import { readCache, writeCache } from "../utils/localCache";
+import { stripUnit } from "../utils/address";
 
 const CACHE_KEY = 'rm_listings_cache_v1';
 const CACHE_TTL = 1000 * 60 * 60 * 24; // 24h
@@ -55,7 +56,7 @@ export function useListings() {
               ...base.map((b) => ({ ...b, source: 'verified' })),
               ...approved.map((a, i) => ({
                 id: a.id || `sub-${i}-${a.address || a.title || 'listing'}`,
-                title: a.title || a.address || 'Submitted Listing',
+                title: stripUnit(a.title || a.address) || 'Submitted Listing',
                 rent: Number(a.rent) || 0,
                 beds: Number(a.beds) || 0,
                 baths: Number(a.baths) || 1,
@@ -64,7 +65,8 @@ export function useListings() {
                 pets: Boolean(a.pets),
                 lat: Number(a.lat),
                 lng: Number(a.lng),
-                address: a.address || '',
+                address: stripUnit(a.address),
+                floor: a.floor === null || a.floor === undefined || a.floor === '' || !Number.isFinite(Number(a.floor)) ? null : Number(a.floor),
                 available: a.available || null,
                 source: 'community',
               }))
