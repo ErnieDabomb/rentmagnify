@@ -53,7 +53,7 @@ export function useListings() {
         }
         const merged = Array.isArray(approved) && approved.length
           ? [
-              ...base.map((b) => ({ ...b, source: 'verified' })),
+              ...base.map((b) => ({ ...b, source: 'example' })),
               ...approved.map((a, i) => ({
                 id: a.id || `sub-${i}-${a.address || a.title || 'listing'}`,
                 title: stripUnit(a.title || a.address) || 'Submitted Listing',
@@ -71,7 +71,7 @@ export function useListings() {
                 source: 'community',
               }))
             ]
-          : base.map((b) => ({ ...b, source: 'verified' }))
+          : base.map((b) => ({ ...b, source: 'example' }))
         if (alive) setListings(merged)
       } catch (e) {
         if (alive) setError(e.message)

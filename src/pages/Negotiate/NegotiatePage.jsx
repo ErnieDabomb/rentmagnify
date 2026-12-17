@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FIRESTORE_ENABLED, getDb, getFirestoreHelpers } from '../../services/firebaseConfig.js'
 import { formatCurrency } from '../../utils/currency.js'
+import { stripUnit } from '../../utils/address.js'
 
 const unitTypes = ['Studio', '1BR', '2BR', '3BR+']
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -138,7 +139,7 @@ export default function NegotiatePage() {
       void logNegotiation({
         city: form.city,
         neighborhood: form.neighborhood || null,
-        address: form.address || null,
+        address: stripUnit(form.address) || null,
         listedRent: listed,
         currentRent: current || null,
         isRenewal: true,
@@ -204,7 +205,7 @@ export default function NegotiatePage() {
       void logNegotiation({
         city: form.city,
         neighborhood: form.neighborhood || null,
-        address: form.address || null,
+        address: stripUnit(form.address) || null,
         listedRent: listed,
         currentRent: null,
         isRenewal: false,

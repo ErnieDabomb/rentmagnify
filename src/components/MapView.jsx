@@ -254,8 +254,8 @@ const TRANSIT_TILE_TOKEN = import.meta.env.VITE_TRANSIT_TILE_TOKEN
                     <div className="text-slate-800">${l.rent.toLocaleString()} &middot; {l.beds}bd/{l.baths}ba{l.floor != null && ` · Floor ${l.floor}`}</div>
                     <div className="text-slate-600">{l.address}</div>
                     <div className="text-[11px] font-semibold">
-                      {l.source === 'verified' ? (
-                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-700">Verified source</span>
+                      {l.source === 'example' ? (
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600" title="Sample listing to show how the map works, not a real report">Example</span>
                       ) : (
                         <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700">Community</span>
                       )}
