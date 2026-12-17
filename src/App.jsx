@@ -15,6 +15,7 @@ const PrivacyPage = lazy(() => import('./pages/Legal/PrivacyPage.jsx'))
 const TermsPage = lazy(() => import('./pages/Legal/TermsPage.jsx'))
 const NegotiatePage = lazy(() => import('./pages/Negotiate/NegotiatePage.jsx'))
 const AffordabilityPage = lazy(() => import('./pages/Affordability/AffordabilityPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage.jsx'))
 
 export default function App() {
   return (
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/negotiate" element={<NegotiatePage />} />
               <Route path="/affordability" element={<AffordabilityPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </main>

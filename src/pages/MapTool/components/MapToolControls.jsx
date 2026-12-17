@@ -10,7 +10,6 @@ export default function MapToolControls({
   onCopyLink,
   copied,
   onPickLocation,
-  onShareShort,
   basemap,
   onBasemapChange,
   savedOnly,
@@ -68,15 +67,9 @@ export default function MapToolControls({
         <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2">
           <button
             onClick={onCopyLink}
-            className="h-9 shrink-0 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            {copied ? 'Link copied' : 'Copy link'}
-          </button>
-          <button
-            onClick={onShareShort}
             className="h-9 shrink-0 rounded-md border border-indigo-200 bg-indigo-50 px-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
           >
-            Copy short link
+            {copied ? 'Link copied ✓' : 'Copy link to this view'}
           </button>
         </div>
       </div>

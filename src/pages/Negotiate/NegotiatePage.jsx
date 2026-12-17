@@ -7,6 +7,15 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const leaseLengths = ['6', '12', '24']
 const winterMonths = new Set(['Nov', 'Dec', 'Jan', 'Feb'])
 
+// "the 1BR at 12 Main St" / "the 1BR in Astoria, New York" / "the apartment in New York"
+function describeUnit(form) {
+  const unit = form.unitType ? `the ${form.unitType}` : 'the apartment'
+  const address = form.address?.trim()
+  if (address) return `${unit} at ${address}`
+  const place = [form.neighborhood?.trim(), form.city?.trim()].filter(Boolean).join(', ')
+  return place ? `${unit} in ${place}` : unit
+}
+
 export default function NegotiatePage() {
   const [form, setForm] = useState({
     city: '',
@@ -166,7 +175,7 @@ export default function NegotiatePage() {
       const emailScript = [
         `Hi [Name],`,
         '',
-        `I'm interested in ${form.address ? `${form.address}, ` : ''}${form.city || 'the unit'} listed at ${formatCurrency(listed)}.`,
+        `I'm interested in ${describeUnit(form)}, listed at ${formatCurrency(listed)}.`,
         `Given ${leverageSummary.toLowerCase()}, I'd like to propose ${discountRange.toLowerCase()} in exchange for a quick, clean application.`,
         '',
         `If a rent reduction isn't possible, would you consider a concession such as one free month or a minor upgrade?`,
@@ -262,8 +271,9 @@ export default function NegotiatePage() {
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700">City</label>
+                <label htmlFor="neg-city" className="block text-sm font-medium text-slate-700">City</label>
                 <input
+                  id="neg-city"
                   type="text"
                   value={form.city}
                   onChange={updateField('city')}
@@ -276,8 +286,9 @@ export default function NegotiatePage() {
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Neighborhood (optional)</label>
+                  <label htmlFor="neg-neighborhood" className="block text-sm font-medium text-slate-700">Neighborhood (optional)</label>
                   <input
+                    id="neg-neighborhood"
                     type="text"
                     value={form.neighborhood}
                     onChange={updateField('neighborhood')}
@@ -286,8 +297,9 @@ export default function NegotiatePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Property Address (optional)</label>
+                  <label htmlFor="neg-address" className="block text-sm font-medium text-slate-700">Property Address (optional)</label>
                   <input
+                    id="neg-address"
                     type="text"
                     value={form.address}
                     onChange={updateField('address')}
@@ -299,8 +311,9 @@ export default function NegotiatePage() {
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Listed / Renewal Rent</label>
+                  <label htmlFor="neg-listedRent" className="block text-sm font-medium text-slate-700">Listed / Renewal Rent</label>
                   <input
+                    id="neg-listedRent"
                     type="number"
                     value={form.listedRent}
                     onChange={updateField('listedRent')}
@@ -312,8 +325,9 @@ export default function NegotiatePage() {
                   {errors.listedRent && <p className="mt-1 text-xs text-red-600">{errors.listedRent}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Unit Type</label>
+                  <label htmlFor="neg-unitType" className="block text-sm font-medium text-slate-700">Unit Type</label>
                   <select
+                    id="neg-unitType"
                     value={form.unitType}
                     onChange={updateField('unitType')}
                     required
@@ -334,8 +348,9 @@ export default function NegotiatePage() {
 
               <div className="grid gap-4 md:grid-cols-3">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Lease Start Month</label>
+                  <label htmlFor="neg-leaseStart" className="block text-sm font-medium text-slate-700">Lease Start Month</label>
                   <select
+                    id="neg-leaseStart"
                     value={form.leaseStart}
                     onChange={updateField('leaseStart')}
                     className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
@@ -351,8 +366,9 @@ export default function NegotiatePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Lease Length</label>
+                  <label htmlFor="neg-leaseLength" className="block text-sm font-medium text-slate-700">Lease Length</label>
                   <select
+                    id="neg-leaseLength"
                     value={form.leaseLength}
                     onChange={updateField('leaseLength')}
                     required
@@ -382,8 +398,9 @@ export default function NegotiatePage() {
 
               {form.isRenewal && (
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Current Rent</label>
+                  <label htmlFor="neg-currentRent" className="block text-sm font-medium text-slate-700">Current Rent</label>
                   <input
+                    id="neg-currentRent"
                     type="number"
                     value={form.currentRent}
                     onChange={updateField('currentRent')}

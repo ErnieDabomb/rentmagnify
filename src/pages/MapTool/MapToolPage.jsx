@@ -128,14 +128,6 @@ export default function MapToolPage() {
     logEvent('filters_change', { filters })
   }, [filters])
 
-  const buildShortUrl = () => {
-    const payload = { filters, viewport, basemap }
-    const packed = btoa(JSON.stringify(payload))
-    const url = new URL(window.location.href)
-    url.search = `?s=${packed}`
-    return url.toString()
-  }
-
   const filtered = useMemo(() => applyFilters(listings, filters), [listings, filters])
   const visibleListings = useMemo(
     () => (savedOnly ? filtered.filter((l) => saved.has(l.id)) : filtered),
@@ -207,25 +199,16 @@ export default function MapToolPage() {
         onToggleSavedOnly={() => setSavedOnly((v) => !v)}
         savedCount={saved.size}
         onCopyLink={async () => {
+          const url = window.location.href
           try {
-            await navigator.clipboard.writeText(window.location.href)
-            setCopied(true)
-            setTimeout(() => setCopied(false), 1200)
-            logEvent('share_full_link', { url: window.location.href })
-          } catch {
-            setCopied(false)
-          }
-        }}
-        onShareShort={async () => {
-          try {
-            const url = buildShortUrl()
             await navigator.clipboard.writeText(url)
             setCopied(true)
-            setStatusMsg('Short link copied')
-            logEvent('share_short_link', { url })
-            setTimeout(() => { setCopied(false); setStatusMsg('') }, 1200)
+            setStatusMsg('Link copied')
+            logEvent('share_full_link', { url })
+            setTimeout(() => { setCopied(false); setStatusMsg('') }, 1500)
           } catch {
-            setCopied(false)
+            // Clipboard can be blocked (some in-app browsers); let the user copy it by hand.
+            window.prompt('Copy this link:', url)
           }
         }}
         copied={copied}

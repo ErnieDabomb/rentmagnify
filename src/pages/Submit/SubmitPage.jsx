@@ -233,8 +233,9 @@ export default function SubmitPage() {
       ) : (
         <form className="grid gap-3" onSubmit={onSubmit}>
           <div className="grid gap-1">
-            <label className="text-sm text-slate-700">Address (or building)</label>
+            <label htmlFor="sub-address" className="text-sm text-slate-700">Address (or building)</label>
             <input
+              id="sub-address"
               className={`border rounded-lg px-3 py-2 ${error && !form.address ? "border-red-400" : ""}`}
               value={form.address}
               onChange={(e) => {
@@ -266,8 +267,9 @@ export default function SubmitPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm text-slate-700">Monthly Rent (USD)</label>
+              <label htmlFor="sub-rent" className="text-sm text-slate-700">Monthly Rent (USD)</label>
               <input
+                id="sub-rent"
                 className={`border rounded-lg px-3 py-2 w-full ${error && (!form.rent || Number(form.rent) <= 0) ? "border-red-400" : ""}`}
                 type="number"
                 value={form.rent}
@@ -276,8 +278,9 @@ export default function SubmitPage() {
               <div className="text-xs text-slate-500">Enter whole dollars, e.g., 2450</div>
             </div>
             <div>
-              <label className="text-sm text-slate-700">Available On</label>
+              <label htmlFor="sub-available" className="text-sm text-slate-700">Available On</label>
               <input
+                id="sub-available"
                 className="border rounded-lg px-3 py-2 w-full"
                 type="date"
                 value={form.available}
@@ -287,8 +290,9 @@ export default function SubmitPage() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="text-sm text-slate-700">Beds</label>
+              <label htmlFor="sub-beds" className="text-sm text-slate-700">Beds</label>
               <input
+                id="sub-beds"
                 className="border rounded-lg px-3 py-2 w-full"
                 type="number"
                 value={form.beds}
@@ -297,8 +301,9 @@ export default function SubmitPage() {
               />
             </div>
             <div>
-              <label className="text-sm text-slate-700">Baths</label>
+              <label htmlFor="sub-baths" className="text-sm text-slate-700">Baths</label>
               <input
+                id="sub-baths"
                 className="border rounded-lg px-3 py-2 w-full"
                 type="number"
                 value={form.baths}
@@ -307,8 +312,9 @@ export default function SubmitPage() {
               />
             </div>
             <div>
-              <label className="text-sm text-slate-700">Floor (optional)</label>
+              <label htmlFor="sub-floor" className="text-sm text-slate-700">Floor (optional)</label>
               <input
+                id="sub-floor"
                 className={`border rounded-lg px-3 py-2 w-full ${error.startsWith("Floor") ? "border-red-400" : ""}`}
                 type="number"
                 inputMode="numeric"
@@ -336,8 +342,8 @@ export default function SubmitPage() {
             </div>
           </div>
           <div className="grid gap-1">
-            <label className="text-sm text-slate-700">Notes (optional)</label>
-            <textarea className="border rounded-lg px-3 py-2" rows={3} value={form.notes} onChange={(e) => set({ notes: e.target.value })} />
+            <label htmlFor="sub-notes" className="text-sm text-slate-700">Notes (optional)</label>
+            <textarea id="sub-notes" className="border rounded-lg px-3 py-2" rows={3} value={form.notes} onChange={(e) => set({ notes: e.target.value })} />
           </div>
           {error && <div className="text-sm text-red-600">{error}</div>}
           <div className="flex gap-2">

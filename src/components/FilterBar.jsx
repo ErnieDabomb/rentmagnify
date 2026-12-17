@@ -1,4 +1,7 @@
+import { useId } from 'react'
+
 export default function FiltersBar({ value, onChange }) {
+  const uid = useId()
   const set = (patch) => onChange({ ...value, ...patch })
 
   const clearField = (key) => {
@@ -56,8 +59,9 @@ export default function FiltersBar({ value, onChange }) {
 
       <div className="grid gap-4 border-t border-slate-200 px-4 py-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Rent Min</label>
+          <label htmlFor={`${uid}-rentMin`} className="block text-xs font-medium text-slate-600">Rent Min</label>
           <input
+            id={`${uid}-rentMin`}
             type="number"
             value={value.rentMin}
             onChange={(e) => set({ rentMin: +e.target.value || 0 })}
@@ -66,8 +70,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Rent Max</label>
+          <label htmlFor={`${uid}-rentMax`} className="block text-xs font-medium text-slate-600">Rent Max</label>
           <input
+            id={`${uid}-rentMax`}
             type="number"
             value={value.rentMax}
             onChange={(e) => set({ rentMax: +e.target.value || 0 })}
@@ -76,8 +81,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Bedrooms</label>
+          <label htmlFor={`${uid}-beds`} className="block text-xs font-medium text-slate-600">Bedrooms</label>
           <select
+            id={`${uid}-beds`}
             value={value.beds ?? ''}
             onChange={(e) => set({ beds: e.target.value === '' ? null : +e.target.value })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:outline-none"
@@ -92,8 +98,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Bathrooms</label>
+          <label htmlFor={`${uid}-baths`} className="block text-xs font-medium text-slate-600">Bathrooms</label>
           <select
+            id={`${uid}-baths`}
             value={value.baths ?? ''}
             onChange={(e) => set({ baths: e.target.value === '' ? null : +e.target.value })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:outline-none"
@@ -106,8 +113,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Property Type</label>
+          <label htmlFor={`${uid}-type`} className="block text-xs font-medium text-slate-600">Property Type</label>
           <select
+            id={`${uid}-type`}
             value={value.type}
             onChange={(e) => set({ type: e.target.value })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:outline-none"
@@ -121,8 +129,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">In-Unit W/D</label>
+          <label htmlFor={`${uid}-hasWdryer`} className="block text-xs font-medium text-slate-600">In-Unit W/D</label>
           <select
+            id={`${uid}-hasWdryer`}
             value={value.hasWdryer ?? ''}
             onChange={(e) => set({ hasWdryer: e.target.value === '' ? null : e.target.value === 'true' })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:outline-none"
@@ -134,8 +143,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Heating/Cooling</label>
+          <label htmlFor={`${uid}-hasHVAC`} className="block text-xs font-medium text-slate-600">Heating/Cooling</label>
           <select
+            id={`${uid}-hasHVAC`}
             value={value.hasHVAC ?? ''}
             onChange={(e) => set({ hasHVAC: e.target.value === '' ? null : e.target.value === 'true' })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:outline-none"
@@ -147,8 +157,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Pet Friendly</label>
+          <label htmlFor={`${uid}-hasPets`} className="block text-xs font-medium text-slate-600">Pet Friendly</label>
           <select
+            id={`${uid}-hasPets`}
             value={value.hasPets ?? ''}
             onChange={(e) => set({ hasPets: e.target.value === '' ? null : e.target.value === 'true' })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-400 focus:outline-none"
@@ -160,8 +171,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Keyword</label>
+          <label htmlFor={`${uid}-keyword`} className="block text-xs font-medium text-slate-600">Keyword</label>
           <input
+            id={`${uid}-keyword`}
             value={value.keyword}
             onChange={(e) => set({ keyword: e.target.value })}
             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 shadow-inner focus:border-indigo-400 focus:outline-none"
@@ -170,8 +182,9 @@ export default function FiltersBar({ value, onChange }) {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-slate-600">Available On</label>
+          <label htmlFor={`${uid}-availableOn`} className="block text-xs font-medium text-slate-600">Available On</label>
           <input
+            id={`${uid}-availableOn`}
             type="date"
             value={value.availableOn ?? ''}
             onChange={(e) => set({ availableOn: e.target.value || null })}
