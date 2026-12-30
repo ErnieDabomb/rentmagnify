@@ -18,6 +18,7 @@ function FitToPoints({ points }) {
 import 'leaflet/dist/leaflet.css'
 import { useListings } from '../../hooks/useListings'
 import { applyFilters } from '../../utils/filters'
+import { focusPoints } from '../../utils/mapFocus'
 import { useIsDark } from '../../hooks/useTheme'
 
 export default function MapPreview() {
@@ -30,12 +31,15 @@ export default function MapPreview() {
     [filtered]
   )
 
+  // Frame the NYC-area listings (see utils/mapFocus).
+  const focus = useMemo(() => focusPoints(sample), [sample])
+
   const center = useMemo(() => {
-    if (!sample.length) return [40.73, -73.93]
-    const lat = sample.reduce((s, l) => s + l.lat, 0) / sample.length
-    const lng = sample.reduce((s, l) => s + l.lng, 0) / sample.length
+    if (!focus.length) return [40.73, -73.93]
+    const lat = focus.reduce((s, l) => s + l.lat, 0) / focus.length
+    const lng = focus.reduce((s, l) => s + l.lng, 0) / focus.length
     return [lat, lng]
-  }, [sample])
+  }, [focus])
 
   const [minRent, maxRent] = useMemo(() => {
     const rents = sample.map((l) => l.rent).filter((n) => typeof n === 'number')
@@ -94,7 +98,7 @@ export default function MapPreview() {
               pathOptions={{ color: '#ffffff', weight: 1, fillColor: colorFor(l.rent), fillOpacity: 0.9 }}
             />
           ))}
-          <FitToPoints points={sample} />
+          <FitToPoints points={focus} />
         </MapContainer>
       </div>
       <div className="grid gap-2 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700 shadow-inner">

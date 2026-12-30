@@ -9,6 +9,7 @@ import ResultsList from './components/ResultsList'
 import MobileFilterSheet from './components/MobileFilterSheet'
 import StatsInline from './components/StatsInline'
 import { logEvent } from '../../utils/analytics'
+import { focusPoints } from '../../utils/mapFocus'
 
 const MapView = lazy(() => import('../../components/MapView'))
 
@@ -140,8 +141,7 @@ export default function MapToolPage() {
   const dataBounds = useMemo(() => {
     if (!visibleListings?.length) return null
     let north = -90, south = 90, east = -180, west = 180
-    for (const l of visibleListings) {
-      if (typeof l.lat !== 'number' || typeof l.lng !== 'number') continue
+    for (const l of focusPoints(visibleListings)) {
       if (l.lat > north) north = l.lat
       if (l.lat < south) south = l.lat
       if (l.lng > east) east = l.lng
