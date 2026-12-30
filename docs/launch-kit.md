@@ -6,17 +6,36 @@ Drafts for you to edit and send yourself. Nothing here has been posted.
 
 ## 1. Message to friends (send before any public launch)
 
-Goal: 20–50 real submissions so the map isn't empty when strangers arrive.
+Goal: 20–50 real NYC submissions so the map isn't empty when strangers arrive.
 
-> Hey! I built a free site where NYC renters anonymously share what they pay, so everyone can see what a fair rent looks like. No ads, no account, takes about a minute.
+**Plan**
+1. List 20–30 people who rent in NYC now: friends, coworkers, classmates, roommates, family. Renters in other cities can't help yet, because the map is NYC-only.
+2. Message them one by one. Personal messages get far more replies than a group-chat post.
+3. Send in two batches a few days apart. If the first batch reveals a confusing step, you can fix it before the second.
+4. Nudge once, about 3 days later, only people who haven't submitted. Don't nudge twice.
+5. Ask each person who submits to forward it to one or two NYC renters they know. That's where the 20–50 comes from.
+6. Note the date and how many you messaged (e.g. "Jan 2: texted 12 people"), so the status report can match submissions to outreach.
+
+**Message (send one at a time, edit to sound like you)**
+
+> Hey! I built a free site where NYC renters anonymously share what they pay, so people can see what a fair rent actually looks like. No ads, no account.
 >
-> Could you add your rent? Even just your building or cross streets plus the price helps a ton: https://rentmagnify.com/submit
+> Would you add your rent? Takes about a minute: https://rentmagnify.com/submit
+> It only needs your street address, rent and bedrooms. Apartment numbers get removed automatically, and I review every entry before it goes on the map.
 >
-> And if you know anyone apartment hunting or about to renew, send it their way 🙏
+> If you know anyone apartment hunting or about to renew, send it their way 🙏
 
-Shorter version for group chats:
+**Nudge (about 3 days later, only if they haven't submitted)**
 
-> Building a free, anonymous NYC rent map. Would mean a lot if you added yours (1 min, no signup): https://rentmagnify.com/submit
+> No pressure at all, but if you get a sec this week: https://rentmagnify.com/submit 🙂 Every entry makes the map more useful.
+
+**Thank-you + forward ask (after they submit)**
+
+> Thank you!! Know one or two other NYC renters who might add theirs? Just forward them the link.
+
+**Short version for group chats** (use sparingly; one-to-one messages work better)
+
+> Building a free, anonymous NYC rent map. Would mean a lot if you added yours (1 min, no signup, apartment numbers removed): https://rentmagnify.com/submit
 
 ---
 
