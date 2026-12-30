@@ -23,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private analytics exports (Search Console CSVs, screenshots); never publish
+analytics-exports/
