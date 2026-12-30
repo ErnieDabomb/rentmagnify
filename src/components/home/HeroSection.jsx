@@ -32,6 +32,7 @@ export default function HeroSection({ onOpenMap }) {
               </button>
               <Link
                 to="/about"
+                aria-label="Learn more about RentMagnify"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-900/10 bg-white px-4 py-2 text-slate-900 hover:bg-slate-50"
               >
                 Learn more

@@ -58,7 +58,7 @@ export default function Header() {
               setChosen(true)
               setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
             }}
-            aria-label="Toggle theme"
+            aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
           >
             {theme === 'dark' ? 'Light' : 'Dark'}
           </button>

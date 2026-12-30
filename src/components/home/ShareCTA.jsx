@@ -11,7 +11,7 @@ export default function ShareCTA() {
             <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
               Community powered
             </div>
-            <h3 className="text-2xl font-bold text-slate-900">Share your rent and help other renters</h3>
+            <h2 className="text-2xl font-bold text-slate-900">Share your rent and help other renters</h2>
             <p className="text-sm text-slate-700">
               Submit anonymously in under a minute. We review each report before it appears on the map.
             </p>
