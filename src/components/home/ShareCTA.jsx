@@ -18,7 +18,7 @@ export default function ShareCTA() {
           </div>
           <div className="flex flex-wrap gap-2 sm:justify-end">
             <button
-              onClick={() => navigate('/share')}
+              onClick={() => navigate('/submit')}
               className="rounded-xl bg-gradient-to-b from-indigo-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,.25)] hover:brightness-105 active:translate-y-px"
             >
               Share your rent

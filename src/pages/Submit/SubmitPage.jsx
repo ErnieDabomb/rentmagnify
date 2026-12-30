@@ -7,6 +7,7 @@ import { stripUnit } from "../../utils/address"
 // Addresses are compared and saved without apartment/unit numbers.
 const normalizeAddress = (a) => stripUnit(a).toLowerCase()
 import { useToast } from "../../components/ToastProvider"
+import ShareInvite from "../../components/ShareInvite"
 
 const GEOCODE_TIMEOUT_MS = 8000
 
@@ -207,6 +208,7 @@ export default function SubmitPage() {
         <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-3 text-emerald-800 grid gap-2">
           <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Submitted for review</div>
           <div className="font-semibold">We received your report. Thanks for helping other renters.</div>
+          <div className="text-sm text-emerald-800">It will appear on the map once it has been reviewed, usually within a day.</div>
           {successListing && (
             <div className="flex flex-wrap gap-2 text-sm text-emerald-900">
               <span className="rounded-full bg-white/70 px-2 py-1 font-semibold">${Number(successListing.rent).toLocaleString()}</span>
@@ -220,7 +222,7 @@ export default function SubmitPage() {
               onClick={() => window.location.assign("/map")}
               className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:brightness-105"
             >
-              Watch on map
+              View the map
             </button>
             <button
               onClick={() => setStatus("idle")}
@@ -229,6 +231,7 @@ export default function SubmitPage() {
               Submit another
             </button>
           </div>
+          <ShareInvite />
         </div>
       ) : (
         <form className="grid gap-3" onSubmit={onSubmit}>
