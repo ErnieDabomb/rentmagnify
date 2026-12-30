@@ -87,20 +87,67 @@ export default function AdminReviewPage() {
     }
   }, [refresh, show])
 
-  if (!ok) {
-    const tryFirebase = async () => {
-      try {
-        const auth = await getFirebaseAuth()
-        const helpers = getAuthHelpers()
-        if (!auth || !helpers) throw new Error('Firebase is not configured in this environment.')
-        await helpers.signInWithEmailAndPassword(auth, authEmail, authPw)
-        localStorage.setItem('rm_admin_ok', '1')
-        setOk(true)
-        show('Signed in', 'success')
-      } catch (e) {
-        show(e?.message || 'Firebase sign-in failed', 'error')
-      }
+  const tryFirebase = async () => {
+    try {
+      const auth = await getFirebaseAuth()
+      const helpers = getAuthHelpers()
+      if (!auth || !helpers) throw new Error('Firebase is not configured in this environment.')
+      await helpers.signInWithEmailAndPassword(auth, authEmail, authPw)
+      localStorage.setItem('rm_admin_ok', '1')
+      setOk(true)
+      setAuthPw('')
+      show('Signed in', 'success')
+    } catch (e) {
+      show(e?.message || 'Firebase sign-in failed', 'error')
     }
+  }
+
+  // Locks the page again and ends the Firebase session, so a different
+  // email/password can be entered.
+  const signOut = async () => {
+    try {
+      const auth = await getFirebaseAuth()
+      const helpers = getAuthHelpers()
+      if (auth && helpers?.signOut) await helpers.signOut(auth)
+    } catch {
+      // still lock the page below
+    }
+    localStorage.removeItem('rm_admin_ok')
+    setFirebaseSignedIn(false)
+    setOk(false)
+    setPw('')
+    show('Signed out', 'success')
+  }
+
+  const firebaseForm = (
+    <div className="grid gap-2 rounded-lg border border-slate-200 bg-white p-3">
+      <div className="text-sm font-semibold text-slate-800">Firebase sign-in (required to approve/reject)</div>
+      <input
+        type="email"
+        autoComplete="username"
+        value={authEmail}
+        onChange={(e)=>setAuthEmail(e.target.value)}
+        className="border rounded-lg px-3 py-2"
+        placeholder="email@example.com"
+        aria-label="Email"
+      />
+      <input
+        type="password"
+        autoComplete="current-password"
+        value={authPw}
+        onChange={(e)=>setAuthPw(e.target.value)}
+        onKeyDown={(e)=>{ if (e.key === 'Enter') tryFirebase() }}
+        className="border rounded-lg px-3 py-2"
+        placeholder="Password"
+        aria-label="Password"
+      />
+      <button type="button" onClick={tryFirebase} className="rounded-lg bg-indigo-600 text-white px-3 py-2">
+        Sign in with Firebase
+      </button>
+    </div>
+  )
+
+  if (!ok) {
 
     return (
       <div className="max-w-sm mx-auto grid gap-3">
@@ -128,31 +175,11 @@ export default function AdminReviewPage() {
           Unlock
         </button>
         {FIRESTORE_ENABLED && (
-          <div className="mt-4 grid gap-2 rounded-lg border border-slate-200 p-3">
-            <div className="text-sm font-semibold text-slate-800">Firebase sign-in (required to approve/reject)</div>
+          <div className="mt-4 grid gap-2">
             <p className="text-xs text-slate-500">
-              The passcode above only unlocks this screen. Deleting or approving a report also needs a real signed-in session, so use this instead of (or in addition to) the passcode.
+              The passcode only unlocks this screen. Approving or rejecting also needs a real Firebase sign-in.
             </p>
-            <input
-              type="email"
-              value={authEmail}
-              onChange={(e)=>setAuthEmail(e.target.value)}
-              className="border rounded-lg px-3 py-2"
-              placeholder="email@example.com"
-            />
-            <input
-              type="password"
-              value={authPw}
-              onChange={(e)=>setAuthPw(e.target.value)}
-              className="border rounded-lg px-3 py-2"
-              placeholder="Password"
-            />
-            <button onClick={tryFirebase} className="rounded-lg bg-indigo-600 text-white px-3 py-2">
-              Sign in with Firebase
-            </button>
-            <p className="text-xs text-slate-500">
-              For no-billing path, point FIRESTORE_EMULATOR_HOST to your emulator (e.g., localhost:9099).
-            </p>
+            {firebaseForm}
           </div>
         )}
       </div>
@@ -161,15 +188,23 @@ export default function AdminReviewPage() {
 
   return (
     <div className="max-w-4xl mx-auto grid gap-4">
-      <h1 className="text-2xl font-bold">Admin Review</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Admin Review</h1>
+        <button type="button" onClick={signOut} className="rounded border px-3 py-1.5 text-sm">
+          Sign out
+        </button>
+      </div>
       <div className="flex gap-2">
         <button className={`rounded px-3 py-1.5 border ${tab==='pending'?'bg-slate-900 text-white':'bg-white'}`} onClick={()=>setTab('pending')}>Pending</button>
         <button className={`rounded px-3 py-1.5 border ${tab==='approved'?'bg-slate-900 text-white':'bg-white'}`} onClick={()=>setTab('approved')}>Approved</button>
         <button className={`rounded px-3 py-1.5 border ${tab==='rejected'?'bg-slate-900 text-white':'bg-white'}`} onClick={()=>setTab('rejected')}>Rejected</button>
       </div>
       {authReady && !canModerate && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-          You can view reports, but approving or rejecting needs a real Firebase sign-in (the passcode alone isn't enough against the live security rules). Reload this page and use "Sign in with Firebase" instead of the passcode.
+        <div className="grid gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3">
+          <p className="text-sm text-amber-800">
+            You can view reports, but approving or rejecting needs a Firebase sign-in (the passcode alone isn't enough). Sign in here:
+          </p>
+          {firebaseForm}
         </div>
       )}
       {loading && <div className="text-sm text-slate-500">Loading...</div>}
