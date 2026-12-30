@@ -24,6 +24,7 @@ export default function AdminReviewPage() {
   // is enabled at all -- in local/no-Firestore mode there's no remote rule
   // to satisfy and actions always work).
   const [firebaseSignedIn, setFirebaseSignedIn] = useState(false)
+  const [signedInAs, setSignedInAs] = useState(null)
   const [authReady, setAuthReady] = useState(!FIRESTORE_ENABLED)
 
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function AdminReviewPage() {
         }
         unsubscribe = helpers.onAuthStateChanged(auth, (user) => {
           setFirebaseSignedIn(!!user)
+          setSignedInAs(user ? { email: user.email, uid: user.uid } : null)
           setAuthReady(true)
         })
       } catch {
@@ -81,11 +83,14 @@ export default function AdminReviewPage() {
       await updateRentReportStatus(id, nextStatus)
       show(nextStatus === 'approved' ? 'Approved' : 'Rejected', 'success')
     } catch (err) {
-      show(err?.message || 'Could not save that change - sign in with Firebase above to moderate.', 'error')
+      const denied = /permission/i.test(err?.message || '') || err?.code === 'permission-denied'
+      show(denied
+        ? `The database refused this change: ${signedInAs?.email || 'this account'} is not the admin account. Sign out and sign in with the admin account.`
+        : (err?.message || 'Could not save that change - sign in with Firebase above to moderate.'), 'error')
     } finally {
       refresh()
     }
-  }, [refresh, show])
+  }, [refresh, show, signedInAs])
 
   const tryFirebase = async () => {
     try {
@@ -189,7 +194,14 @@ export default function AdminReviewPage() {
   return (
     <div className="max-w-4xl mx-auto grid gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Admin Review</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Admin Review</h1>
+          {signedInAs && (
+            <p className="text-xs text-slate-500">
+              Signed in as {signedInAs.email || "(no email)"} · UID {signedInAs.uid.slice(0, 8)}…
+            </p>
+          )}
+        </div>
         <button type="button" onClick={signOut} className="rounded border px-3 py-1.5 text-sm">
           Sign out
         </button>
